@@ -149,9 +149,9 @@ App runs at `http://localhost:3000`
 | ![](screenshots/auth/login-page.png) | ![](screenshots/auth/register-page.png) | ![](screenshots/auth/otp-verification.png) |
 
 ### Dashboard & Navigation
-| Site Selector | Dashboard | Profile |
-|---------------|-----------|---------|
-| ![](screenshots/dashboard/site-selector.png) | ![](screenshots/dashboard/dashboard-viewer.png) | ![](screenshots/dashboard/profile-page.png) |
+| Site Selector | Dashboard |
+|---------------|-----------|
+| ![](screenshots/dashboard/site-selector.png) | ![](screenshots/dashboard/dashboard-viewer.png) |
 
 ### Barriers & Bowtie
 | Bowtie Diagram | Barriers List | Checklist |
@@ -170,12 +170,12 @@ App runs at `http://localhost:3000`
 ### User Management
 | Users | Account Requests | Audit Log |
 |-------|-----------------|-----------|
-| ![](screenshots/users/users-management.png) | ![](screenshots/users/account-requests.png) | ![](screenshots/users/audit-log.png) |
+| *(coming soon)* | *(coming soon)* | *(coming soon)* |
 
 ### Email Notifications
 | OTP Email | Account Approved | Password Reset |
 |-----------|-----------------|----------------|
-| ![](screenshots/email/email-otp.png) | ![](screenshots/email/email-account-approved.png) | ![](screenshots/email/email-password-reset.png) |
+| *(coming soon)* | *(coming soon)* | *(coming soon)* |
 
 ### Tests
 | Build | JUnit | PyTest |
