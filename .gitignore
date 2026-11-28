@@ -64,6 +64,9 @@ rapport-pfe/
 figures/
 images/
 
+### Screenshots (autorisé) ###
+!screenshots/
+
 ### Fichiers LaTeX racine (rapport) ###
 *.tex
 *.aux
