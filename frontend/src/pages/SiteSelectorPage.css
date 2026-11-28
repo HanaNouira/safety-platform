@@ -1,0 +1,194 @@
+.ss-root {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 30px 20px 40px;
+  position: relative;
+}
+.ss-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  background: rgb(26, 45, 90);
+}
+.ss-content {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+.ss-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.ss-logo {
+  height: 200px;
+  object-fit: contain;
+  margin-bottom: -15px;
+}
+.ss-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: rgb(26, 45, 90);
+  letter-spacing: -0.5px;
+}
+.ss-subtitle {
+  font-size: 15px;
+  color: #64748b;
+}
+.ss-subtitle strong {
+  color: rgb(26, 45, 90);
+}
+
+.ss-grid {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  justify-content: center;
+}
+
+.ss-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+  flex: 1;
+  min-width: 180px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.ss-card:hover {
+  transform: translateY(-6px);
+  border-color: rgb(26, 45, 90);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+.ss-card-own {
+  border-color: rgb(26, 45, 90);
+  box-shadow: 0 0 20px rgba(26,45,90,0.1);
+}
+
+.ss-card-img {
+  height: 160px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ss-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+}
+.ss-card-img-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.ss-card-risk {
+  font-size: 28px;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.ss-card-risk-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.ss-card-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ss-card-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgb(26, 45, 90);
+  letter-spacing: 0.3px;
+}
+.ss-card-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ss-own-badge {
+  font-size: 10px;
+  color: #60A5FA;
+  font-weight: 600;
+}
+.ss-data-badge {
+  font-size: 10px;
+  color: #16A34A;
+  font-weight: 600;
+}
+.ss-card-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: #64748b;
+}
+.ss-card-stats strong {
+  font-weight: 700;
+}
+
+/* ── IOGP Section ── */
+.ss-footer {
+  width: 100%;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.ss-footer-title {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgb(26, 45, 90);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.ss-footer-img-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.ss-footer-img-wrap:hover {
+  opacity: 0.9;
+}
+.ss-footer-img {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  object-fit: contain;
+}
+
+.ss-readonly-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #D97706;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  padding: 2px 8px;
+  border-radius: 4px;
+  width: fit-content;
+}

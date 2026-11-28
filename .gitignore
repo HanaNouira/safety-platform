@@ -1,0 +1,99 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Sensitive files / Credentials ###
+.env
+.env.*
+!.env.example
+application-local.properties
+application-prod.properties
+
+### Python ###
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+### Node ###
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+### Database dumps (données réelles) ###
+Dump*.sql
+db-setup.sql
+
+### AI Service - données locales ###
+ai-service/chroma_db/
+ai-service/uploads/
+ai-service/__pycache__/
+
+### Rapport PFE (documents internes / personnels) ###
+rapport-pfe/
+figures/
+images/
+
+### Fichiers LaTeX racine (rapport) ###
+*.tex
+*.aux
+*.log
+*.lof
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.pdf
+
+### Documents société / Assets propriétaires ###
+AMILCAR.png
+frontend/public/AMILCAR.png
+frontend/public/amilcar-logo.png
+frontend/public/bannier-oil-gaz.jpg
+frontend/public/Hannibal\ Plant.png
+frontend/public/Hasdrubal\ Plant.png
+frontend/public/Hasdrubal\ Platform.png
+frontend/public/LPG\ Gabes.png
+frontend/public/miskar-.png
+
+### LaTeX build artifacts ###
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.idx
+*.ilg
+*.ind
+*.glg
+*.glo
+*.gls

@@ -1,0 +1,390 @@
+/* ═══════════════════════════════════════════════
+   SPLIT-SCREEN LOGIN LAYOUT
+═══════════════════════════════════════════════ */
+
+.split-page {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ── LEFT: Image Panel ── */
+.split-image-panel {
+  position: relative;
+  flex: 1.1;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.split-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Dark cinematic overlay */
+.split-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(5, 10, 30, 0.55) 0%,
+    rgba(5, 10, 30, 0.72) 100%
+  );
+}
+
+/* Blue industrial glow */
+.split-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 30% 60%,
+    rgba(37, 99, 235, 0.18) 0%,
+    transparent 65%
+  );
+}
+
+/* Text content over image */
+.split-image-content {
+  position: relative;
+  z-index: 2;
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.split-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: rgba(147, 197, 253, 0.9);
+  border: 1px solid rgba(147, 197, 253, 0.3);
+  border-radius: 4px;
+  padding: 4px 10px;
+  text-transform: uppercase;
+}
+
+.split-image-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.split-image-sub {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.split-em {
+  color: #93C5FD;
+  font-weight: 600;
+}
+
+.split-divider {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, #3B82F6, transparent);
+  border-radius: 2px;
+}
+
+.split-image-caption {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.7;
+  margin: 0;
+  font-style: italic;
+  letter-spacing: 0.3px;
+}
+
+/* ── RIGHT: Form Panel ── */
+.split-form-panel {
+  flex: 0 0 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8FAFC;
+  padding: 40px 32px;
+  position: relative;
+}
+
+/* Subtle grid background on right panel */
+.split-form-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+
+/* Glassmorphism login card */
+.split-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 20px;
+  padding: 40px 36px;
+  box-shadow:
+    0 4px 6px rgba(0,0,0,0.04),
+    0 10px 40px rgba(37, 99, 235, 0.08),
+    0 1px 0 rgba(255,255,255,0.9) inset;
+}
+
+/* Fade-in on load */
+@keyframes loginFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-fade-in {
+  animation: loginFadeIn 0.5s ease forwards;
+}
+
+/* ═══════════════════════════════════════════════
+   SHARED AUTH COMPONENTS
+═══════════════════════════════════════════════ */
+
+.auth-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px; }
+.auth-logo-img { height: 70px; object-fit: contain; }
+
+.auth-subtitle {
+  text-align: center;
+  font-size: 11px;
+  color: #94A3B8;
+  letter-spacing: 1.2px;
+  margin-bottom: 28px;
+  text-transform: uppercase;
+}
+
+.auth-form { display: flex; flex-direction: column; gap: 18px; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label {
+  font-size: 10px;
+  color: #64748B;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.form-group input, .form-group select {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: #1E293B;
+  font-size: 14px;
+  transition: all 0.15s;
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: #3B82F6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+.form-group input::placeholder { color: #CBD5E1; }
+
+.auth-error {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #DC2626;
+  font-size: 13px;
+}
+.auth-success {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #16A34A;
+  font-size: 13px;
+}
+
+.auth-btn {
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 4px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+.auth-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1D4ED8, #1E40AF);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  transform: translateY(-1px);
+}
+.auth-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.auth-links a {
+  color: #94A3B8;
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.15s;
+}
+.auth-links a:hover { color: #3B82F6; }
+
+/* ═══════════════════════════════════════════════
+   STANDALONE AUTH PAGES (register, forgot, reset)
+   — keep original centered layout for these
+═══════════════════════════════════════════════ */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 50%, #F0FDF4 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 32px 16px;
+}
+
+.auth-bg { position: absolute; inset: 0; pointer-events: none; }
+
+.auth-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.auth-card {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226,232,240,0.8);
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 24px rgba(37,99,235,0.08);
+}
+
+/* Auth wrapper for slogan + card pages */
+.auth-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 480px;
+  padding: 24px 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-slogan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.slogan-line {
+  width: 60px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(37,99,235,0.4), transparent);
+  border-radius: 2px;
+}
+
+.slogan-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: #334155;
+  letter-spacing: 0.3px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.slogan-highlight {
+  background: linear-gradient(135deg, #2563EB, #0EA5E9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.slogan-sub {
+  font-size: 12px;
+  color: #64748B;
+  letter-spacing: 0.4px;
+  margin: 0;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .split-page {
+    flex-direction: column;
+  }
+
+  .split-image-panel {
+    flex: none;
+    height: 240px;
+    width: 100%;
+  }
+
+  .split-image-content {
+    padding: 24px 28px;
+    gap: 10px;
+  }
+
+  .split-image-title { font-size: 22px; }
+  .split-image-sub   { font-size: 13px; }
+  .split-image-caption { display: none; }
+
+  .split-form-panel {
+    flex: none;
+    width: 100%;
+    padding: 32px 20px;
+  }
+
+  .split-card {
+    max-width: 100%;
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .split-image-panel { height: 200px; }
+  .split-image-title { font-size: 18px; }
+  .split-badge       { font-size: 9px; }
+}

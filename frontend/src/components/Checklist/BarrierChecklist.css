@@ -1,0 +1,261 @@
+.barrier-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.bcl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px 24px;
+  flex-wrap: wrap;
+}
+
+.bcl-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bcl-icon {
+  font-size: 32px;
+  color: var(--accent-blue);
+  filter: drop-shadow(0 0 8px var(--accent-blue));
+}
+
+.bcl-title h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.bcl-subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* ── Progress ── */
+.bcl-progress-box {
+  text-align: right;
+  min-width: 160px;
+}
+
+.bcl-progress-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.bcl-progress-bar {
+  height: 6px;
+  background: var(--bg-secondary);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.bcl-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.bcl-progress-pct {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  transition: color 0.3s;
+}
+
+/* ── Items ── */
+.bcl-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bcl-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none; /* prevent text selection on click */
+}
+
+/* Unchecked item — subtle warning style */
+.bcl-item-unchecked {
+  background: var(--bg-card);
+}
+
+.bcl-item-unchecked:hover {
+  border-color: var(--accent-orange);
+  background: rgba(255, 140, 0, 0.04);
+}
+
+/* Checked item — green style */
+.bcl-item-checked {
+  background: rgba(0, 230, 118, 0.04);
+  border-color: rgba(0, 230, 118, 0.2);
+}
+
+.bcl-item-checked:hover {
+  border-color: var(--accent-green);
+}
+
+/* Item number */
+.bcl-item-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  width: 28px;
+  flex-shrink: 0;
+}
+
+/* Custom checkbox */
+.bcl-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 2px solid var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  color: var(--accent-green);
+}
+
+.bcl-checkbox.checked {
+  border-color: var(--accent-green);
+  background: rgba(0, 230, 118, 0.15);
+}
+
+/* Question text */
+.bcl-item-text {
+  flex: 1;
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.4;
+  transition: color 0.2s;
+}
+
+.bcl-item-checked .bcl-item-text {
+  color: var(--text-secondary);
+}
+
+/* Status badge */
+.bcl-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.badge-ok {
+  background: rgba(0, 230, 118, 0.1);
+  color: var(--accent-green);
+  border: 1px solid rgba(0, 230, 118, 0.3);
+}
+
+.badge-pending {
+  background: rgba(255, 140, 0, 0.08);
+  color: var(--accent-orange);
+  border: 1px solid rgba(255, 140, 0, 0.2);
+}
+
+/* Warning icon */
+.bcl-warning {
+  color: var(--accent-orange);
+  font-size: 14px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* ── Footer ── */
+.bcl-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.bcl-success {
+  background: rgba(0, 230, 118, 0.1);
+  border: 1px solid rgba(0, 230, 118, 0.3);
+  border-radius: 6px;
+  padding: 10px 16px;
+  color: var(--accent-green);
+  font-size: 13px;
+}
+
+.bcl-hint {
+  background: rgba(255, 140, 0, 0.08);
+  border: 1px solid rgba(255, 140, 0, 0.2);
+  border-radius: 6px;
+  padding: 10px 16px;
+  color: var(--accent-orange);
+  font-size: 13px;
+}
+
+.bcl-submit-btn {
+  background: linear-gradient(135deg, #0077b6, var(--accent-blue));
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  color: white;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  align-self: flex-end;
+}
+
+.bcl-submit-btn:hover:not(:disabled) {
+  box-shadow: var(--shadow-glow-blue);
+  transform: translateY(-1px);
+}
+
+.bcl-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Empty state ── */
+.bcl-empty {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 1px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}

@@ -1,0 +1,65 @@
+.ar-page { display: flex; flex-direction: column; gap: 20px; }
+
+.ar-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px 20px; background: var(--bg-card);
+  border: 1px solid var(--border-color); border-radius: 12px;
+  gap: 10px;
+}
+.ar-empty-icon { font-size: 40px; color: var(--accent-green); }
+.ar-empty-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text-primary); }
+.ar-empty-sub { font-size: 13px; color: var(--text-muted); }
+
+.ar-list { display: flex; flex-direction: column; gap: 12px; }
+
+.ar-card {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: 12px; padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s;
+}
+.ar-card:hover { border-color: #BFDBFE; }
+
+.ar-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.ar-name { font-weight: 700; font-size: 15px; color: var(--text-primary); }
+.ar-email { font-size: 13px; color: var(--text-secondary); }
+.ar-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+
+.ar-role-badge {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+  padding: 2px 8px; border-radius: 4px;
+  background: rgba(37,99,235,0.08);
+}
+
+.ar-status-badge {
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  padding: 2px 8px; border-radius: 4px;
+  background: #FEF3C7; color: #D97706;
+}
+
+.ar-actions { display: flex; gap: 10px; flex-shrink: 0; }
+
+.ar-approve-btn {
+  background: #DCFCE7; border: 1px solid #BBF7D0; color: #16A34A;
+  padding: 8px 18px; border-radius: 8px; cursor: pointer;
+  font-size: 13px; font-weight: 600; transition: all 0.15s;
+}
+.ar-approve-btn:hover { background: #16A34A; color: white; border-color: #16A34A; }
+
+.ar-reject-btn {
+  background: #FEE2E2; border: 1px solid #FECACA; color: #DC2626;
+  padding: 8px 18px; border-radius: 8px; cursor: pointer;
+  font-size: 13px; font-weight: 600; transition: all 0.15s;
+}
+.ar-reject-btn:hover { background: #DC2626; color: white; border-color: #DC2626; }
+
+/* Site badge in account requests */
+.ar-site-badge {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+}

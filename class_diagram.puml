@@ -1,0 +1,184 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam linetype ortho
+skinparam nodesep 70
+skinparam ranksep 50
+skinparam shadowing false
+skinparam roundcorner 5
+
+skinparam class {
+  BackgroundColor #FEFEFE
+  BorderColor #333333
+  ArrowColor #333333
+  HeaderBackgroundColor #E8E8E8
+}
+
+hide circle
+
+class User {
+  - name
+  - email
+  - password
+  - status
+  - failedLoginAttempts
+  - locked
+  - resetToken
+  - resetTokenExpiry
+  - activeSessionToken
+  - otpCode
+  - otpExpiry
+  __
+  + register()
+  + login()
+  + verifyOtp()
+  + resendOtp()
+  + logout()
+  + forgotPassword()
+  + resetPassword()
+  + lockAccount()
+  + unlockAccount()
+  + incrementFailedAttempts()
+  + resetFailedAttempts()
+  + generateOtp()
+  + forceLogin()
+}
+
+class Role {
+  - roleName
+  __
+  + hasPermission()
+  + getPermissions()
+}
+
+class Permission {
+  - permissionName
+}
+
+class Site {
+  - name
+  - description
+  __
+  + getBarriers()
+  + getBarriersByType()
+  + getUsersBySite()
+}
+
+class Barrier {
+  - name
+  - type
+  - status
+  - riskPercentage
+  - colorCode
+  __
+  + create()
+  + update()
+  + delete()
+  + getById()
+  + getAll()
+  + getByType()
+  + getAllBySite()
+  + getCompletionRate()
+  + updateRiskFromAssessment()
+  + analyzeRisk()
+}
+
+class ChecklistItem {
+  - descriptionC
+  - checked
+  __
+  + create()
+  + update()
+  + delete()
+  + toggle()
+  + getByBarrier()
+}
+
+class TopEvent {
+  - name
+  - description
+  __
+  + getGlobalRisk()
+  + calculateGlobalRisk()
+  + getRiskAssessments()
+}
+
+class RiskAssessment {
+  - globalRisk
+  - recommendation
+  __
+  + save()
+  + getByBarrier()
+  + getColorCode()
+  + buildRecommendationText()
+}
+
+class CumulativeRiskRecord {
+  - leadCraft
+  - woNumber
+  - woDescription
+  - location
+  - locationDescription
+  - system
+  - node
+  - barrierCode
+  - initialRisk
+  - residualRisk
+  - status
+  - type
+  - estDur
+  - cfw
+  - siteId
+  - fnltDate
+  - importBatch
+  - importedAt
+  __
+  + importExcel()
+  + calculateSwissCheese()
+  + getSystems()
+  + getAllSitesSummary()
+  + getImportHistory()
+  + deleteBatch()
+  + deleteAll()
+  + calculateNodeColor()
+  + calculateBarrierColor()
+  + calculateSiteColor()
+}
+
+class AuditLog {
+  - userName
+  - userEmail
+  - userRole
+  - actionType
+  - entityType
+  - description
+  - performedAt
+  - siteId
+  __
+  + log()
+  + getAll()
+  + filterByDate()
+  + filterByAction()
+  + filterByUser()
+  + export()
+}
+
+' ═══════════════════════════════════════
+' RELATIONS
+' ═══════════════════════════════════════
+
+User "0..*" -- "1" Role
+User "0..*" -- "1" Site
+Role "0..*" -- "0..*" Permission
+Site "1" *-- "27" Barrier
+Site "1" -- "0..*" CumulativeRiskRecord
+Barrier "1" *-- "0..*" ChecklistItem
+Barrier "1" -- "0..1" RiskAssessment
+RiskAssessment "0..*" -- "1" TopEvent
+User "1" -- "0..*" AuditLog : performs
+Site "1" -- "0..*" AuditLog : concerns
+
+@enduml

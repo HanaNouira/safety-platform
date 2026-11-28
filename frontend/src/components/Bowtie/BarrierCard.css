@@ -1,0 +1,64 @@
+.barrier-card-bowtie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 8px;
+  width: 105px;
+  min-height: 48px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--card-border, #00e676);
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+  position: relative;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.barrier-card-bowtie:hover {
+  background: var(--bg-card-hover);
+  box-shadow: 0 0 14px var(--card-glow, rgba(0,230,118,0.2));
+  transform: scale(1.04);
+  z-index: 2;
+}
+
+/* Failed barrier pulses */
+.bc-failed {
+  animation: fadeIn 0.4s ease forwards, pulse-red 2s infinite;
+}
+
+/* Degraded barrier has dashed border */
+.bc-degraded {
+  border-style: dashed;
+}
+
+/* Status dot */
+.bc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+/* Barrier name */
+.bc-name {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* Risk percentage */
+.bc-risk {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--card-border, #00e676);
+  opacity: 0.85;
+}
