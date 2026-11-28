@@ -166,8 +166,6 @@ App runs at `http://localhost:3000`
 | AI Analysis | Chatbot |
 |-------------|---------|
 | ![](screenshots/ai/ai-analysis-result-1.png) | ![](screenshots/ai/chatbot-conversation.png) |
-
-### User Management
 | Users | Account Requests | Audit Log |
 |-------|-----------------|-----------|
 | *(coming soon)* | *(coming soon)* | *(coming soon)* |
