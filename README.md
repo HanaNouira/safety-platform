@@ -149,9 +149,13 @@ App runs at `http://localhost:3000`
 | ![](screenshots/auth/login-page.png) | ![](screenshots/auth/register-page.png) | ![](screenshots/auth/otp-verification.png) |
 
 ### Dashboard & Navigation
-| Site Selector | Dashboard |
-|---------------|-----------|
-| ![](screenshots/dashboard/site-selector.png) | ![](screenshots/dashboard/dashboard-viewer.png) |
+| Site Selector | Dashboard | Admin View |
+|---------------|-----------|------------|
+| ![](screenshots/dashboard/site-selector.png) | ![](screenshots/dashboard/dashboard-viewer.png) | ![](screenshots/dashboard/admin-single-site.png) |
+
+| Super Admin View | Profile | Notifications |
+|-----------------|---------|---------------|
+| ![](screenshots/dashboard/super-admin-all-sites.png) | ![](screenshots/dashboard/profile-page.png) | ![](screenshots/dashboard/notification-bell.png) |
 
 ### Barriers & Bowtie
 | Bowtie Diagram | Barriers List | Checklist |
@@ -166,14 +170,16 @@ App runs at `http://localhost:3000`
 | AI Analysis | Chatbot |
 |-------------|---------|
 | ![](screenshots/ai/ai-analysis-result-1.png) | ![](screenshots/ai/chatbot-conversation.png) |
-| Users | Account Requests | Audit Log |
-|-------|-----------------|-----------|
-| *(coming soon)* | *(coming soon)* | *(coming soon)* |
+
+### User Management
+| Account Requests | Audit Log |
+|-----------------|-----------|
+| ![](screenshots/users/account-requests.png) | ![](screenshots/users/audit-log.png) |
 
 ### Email Notifications
-| OTP Email | Account Approved | Password Reset |
-|-----------|-----------------|----------------|
-| *(coming soon)* | *(coming soon)* | *(coming soon)* |
+| OTP Email | Account Approved | Account Rejected | Password Reset |
+|-----------|-----------------|-----------------|----------------|
+| ![](screenshots/email/email-otp.png) | ![](screenshots/email/email-account-approved.png) | ![](screenshots/email/email-account-rejected.png) | ![](screenshots/email/email-password-reset.png) |
 
 ### Tests
 | Build | JUnit | PyTest |
